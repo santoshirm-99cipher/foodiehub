@@ -1,0 +1,4 @@
+const mongoose=require('mongoose');
+const itemSchema=new mongoose.Schema({food:{type:mongoose.Schema.Types.ObjectId,ref:'FoodItem'},name:String,price:Number,quantity:{type:Number,min:1}}, {_id:false});
+const schema=new mongoose.Schema({orderNumber:{type:String,unique:true},customer:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true},items:[itemSchema],deliveryAddress:{type:String,required:true},phone:{type:String,required:true},paymentMethod:{type:String,enum:['COD'],default:'COD'},subtotal:{type:Number,required:true},discount:{type:Number,default:0},couponCode:{type:String,default:''},deliveryFee:{type:Number,default:30},total:{type:Number,required:true},status:{type:String,enum:['Pending','Confirmed','Preparing','Out for Delivery','Delivered','Cancelled'],default:'Pending'},estimatedMinutes:{type:Number,default:35}}, {timestamps:true});
+module.exports=mongoose.model('Order',schema);
